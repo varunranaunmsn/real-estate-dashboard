@@ -2,7 +2,7 @@
 
 A two-market residential property study, paired with an interactive HTML dashboard. The project compares Melbourne's metropolitan auction-led market (13,580 sales, January 2016 – September 2017) against Arizona's recent single-family resale market (9,916 transactions, 2025–2026), and distils each into a set of practical, decision-grade insights for buyers, sellers, and investors.
 
-> **Live dashboard:** [`realestate_dashboard.html`](realestate_dashboard.html) — a single, self-contained file with KPI cards, dual-handle sliders, an interactive Leaflet map, a heat-map layer, and a comparison view. Open it in any modern browser; no server required.
+> **Live dashboard:** https://varunranaunmsn.github.io/real-estate-dashboard/ — a single, self-contained file with KPI cards, dual-handle sliders, an interactive Leaflet map, a heat-map layer, and a comparison view. Open it in any modern browser; no server required.
 
 ---
 
@@ -21,7 +21,7 @@ The aim here was to take two large, real, publicly available property datasets a
 | Melbourne, AU | `melb_data.csv` | 13,580 | Jan 2016 – Sep 2017 | Price, type (house/unit/townhouse), rooms, bathrooms, land/building area, year built, distance from CBD, suburb, region, latitude/longitude, sale method |
 | Arizona, US | `arizona_sold_properties_2026.csv` | 9,916 (after cleaning) | 2025 – 2026 | List price, sold price, list-to-sold ratio, $ per sqft, sqft, beds, baths, garage, stories, year built, ZIP code |
 
-Auxiliary star-schema files (`arizona_features_dim.csv`, `arizona_price_dim.csv`, `arizona_specialities_dim.csv`) and a Power BI report (`Project property.pbix`) are included in the project folder. The Python analysis script consumes only the two flat files above.
+Auxiliary star-schema files (`arizona_features_dim.csv`, `arizona_price_dim.csv`, `arizona_specialities_dim.csv`) and a Power BI report (`Project property.pbix`) were included in the project.
 
 ---
 
@@ -108,47 +108,9 @@ For a real-estate business operating in either market, the dataset supports thre
 - **HTML / CSS / JavaScript** (vanilla) for the single-file dashboard
 - **Leaflet 1.9** with the **Leaflet.heat** plugin for the map and heat layer
 - **Chart.js 4** for bar charts
-- **Power BI** (`Project property.pbix`) for the original company-facing dashboard
-- **Star-schema modelling** for the Arizona dataset (`arizona_features_dim.csv`, `arizona_price_dim.csv`, `arizona_specialities_dim.csv`)
-
+- **Power BI** for the original company-facing dashboard
+- **Star-schema modelling** for the Arizona dataset
 ---
-
-## Project structure
-
-```
-P-2 Real Estate/
-└── Arizona Real estate Project/
-    ├── melbourne and arizona data/
-    │   ├── melb_data.csv
-    │   └── arizona_sold_properties_2026.csv
-    ├── power bi/
-    │   └── Project property.pbix
-    ├── star schema/
-    │   ├── arizona_features_dim.csv
-    │   ├── arizona_price_dim.csv
-    │   ├── arizona_specialities_dim.csv
-    │   └── arizona_sold_properties_2026.csv
-    ├── analyze.py                    # data cleaning + aggregation pipeline
-    ├── build_dashboard.py            # generates the HTML dashboard
-    ├── realestate_dashboard.html     # the deliverable (open in browser)
-    └── README.md                     # this file
-```
-
----
-
-## Reproducing the analysis
-
-```bash
-# 1. clean + aggregate
-python3 analyze.py            # writes realestate_data.json
-# 2. build the dashboard
-python3 build_dashboard.py    # writes realestate_dashboard.html
-```
-
-Both scripts are small and unopinionated — the cleaning rules, the era buckets, and the sample sizes are all parameterised at the top of `analyze.py` and easy to adjust for a different cut of the same data.
-
----
-
 ## A note on framing
 
 These conclusions are framed for *decision-makers*, not for academic readers. That means the analysis privileges directional clarity over statistical exhaustiveness — I have not reported confidence intervals, run hold-out tests, or controlled for endogeneity in the price drivers. For a published valuation model or a regulator-facing brief, the methodology would need to be extended; for a brokerage or an investor sizing a market, the medians and correlations here are the right level of detail to act on.
